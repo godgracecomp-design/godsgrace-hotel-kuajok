@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>God's Grace Hotel | Experience Peace and Quiet — Kuajok, South Sudan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { 50:'#f0f7f4',100:'#dcece4',200:'#bad8cb',300:'#8dbca9',400:'#5d9b84',500:'#3c7f68',600:'#2b6451',700:'#225042',800:'#1b3f35',900:'#15322a',950:'#0b1e19' },
+            gold: { 50:'#fbf8f1',100:'#f5eddb',200:'#ebd8b2',300:'#deb97f',400:'#d09b4e',500:'#c48330',600:'#a96825',700:'#894f20',800:'#71401f',900:'#5e361c' },
+            cream: { 50:'#fdfcf9',100:'#f9f6ef',200:'#f1ebe0' }
+          },
+          fontFamily: { serif: ['"Playfair Display"', 'Georgia', 'serif'], sans: ['"Inter"', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #fdfcf9; color: #15322a; }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .hero-gradient { background: linear-gradient(180deg, rgba(11,30,25,.72) 0%, rgba(11,30,25,.58) 50%, rgba(11,30,25,.85) 100%); }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-200 selection:text-forest-950">
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+  <div id="admin-login-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-forest-950/75 p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-gold-200/60">
+      <div class="bg-forest-900 px-6 py-6 text-center relative">
+        <button type="button" onclick="closeAdminLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white hover:bg-white/20"><i class="fa-solid fa-xmark"></i></button>
+        <h3 class="text-2xl font-serif font-bold text-white">Admin Portal</h3>
+        <p class="text-cream-200 text-xs mt-1">Supabase Authenticated Access</p>
+      </div>
+      <form id="admin-login-form" class="p-6 space-y-4">
+        <div id="login-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs p-3"></div>
+        <input id="admin-email" type="email" required value="godgracecomp@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm" />
+        <input id="admin-password" type="password" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm">Sign In</button>
+      </form>
+    </div>
+  </div>
+  <div id="public-site" class="min-h-screen flex flex-col">
+    <header class="fixed top-0 inset-x-0 z-50 bg-forest-950/90 border-b border-white/10 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <a href="#home" class="font-serif font-bold text-white text-lg">God's Grace Hotel</a>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openAdminLoginModal()" class="px-3 py-1.5 rounded-xl text-xs text-cream-200 border border-white/15 hover:bg-white/10">Admin Login</button>
+          <a href="#booking" class="px-4 py-2 rounded-xl text-sm font-semibold bg-gold-500 text-forest-950 hover:bg-gold-400">Book Now</a>
+        </div>
+      </div>
+    </header>
+    <section id="home" class="relative min-h-[75vh] flex items-center justify-center pt-16 bg-forest-950 text-center px-4 overflow-hidden">
+      <img id="hero-bg-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80" alt="God's Grace Hotel" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 hero-gradient"></div>
+      <div class="relative z-10 max-w-3xl">
+        <p id="hero-location" class="text-gold-300 text-xs uppercase tracking-widest mb-2">Kuajok, Warrap State, South Sudan</p>
+        <h1 id="hero-hotel-name" class="text-4xl sm:text-6xl font-serif font-bold text-white">God's Grace Hotel</h1>
+        <p id="hero-tagline" class="mt-3 text-xl font-serif italic text-gold-300">Experience Peace and Quiet</p>
+        <p id="welcome-message-body" class="mt-4 text-cream-100 text-sm sm:text-base"></p>
+      </div>
+    </section>
+    <section id="rooms" class="py-16 max-w-7xl mx-auto px-4 w-full">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <h2 class="text-3xl font-serif font-bold text-forest-900">Rooms & Suites</h2>
+        <span id="public-sync-label" class="text-xs px-3 py-1 rounded-full bg-cream-200 text-forest-700">Connecting to Supabase...</span>
+      </div>
+      <div id="public-rooms-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+    <section id="services" class="py-12 bg-white border-y border-cream-200">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold text-forest-900 mb-6">Hotel Services</h2>
+        <div id="public-services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+    <section id="gallery" class="py-16 bg-forest-950 text-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-serif font-bold mb-6">Photo Gallery</h2>
+        <div id="public-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+    <section id="booking" class="py-16 max-w-3xl mx-auto px-4 w-full">
+      <div class="mb-6 text-center sm:text-left">
+        <span class="text-xs uppercase tracking-widest font-semibold text-gold-600">Live Supabase Reservations</span>
+        <h2 class="text-3xl font-serif font-bold text-forest-900 mt-1">Request a Booking</h2>
+        <p class="text-sm text-forest-600 mt-1">Your reservation is sent straight to our live admin desk in real time.</p>
+      </div>
+      <form id="booking-form" class="bg-white p-6 sm:p-8 rounded-3xl border border-cream-200 shadow-lg space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="book-name" type="text" required placeholder="Full Name *" class="px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+          <input id="book-phone" type="tel" required placeholder="Phone Number *" class="px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="block text-[11px] font-semibold uppercase text-forest-600 mb-1">Check-in Date *</label><input id="book-checkin" type="date" required class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" /></div>
+          <div><label class="block text-[11px] font-semibold uppercase text-forest-600 mb-1">Check-out Date *</label><input id="book-checkout" type="date" required class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" /></div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2"><label class="block text-[11px] font-semibold uppercase text-forest-600 mb-1">Select Room *</label><select id="book-room" required class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400"></select></div>
+          <div><label class="block text-[11px] font-semibold uppercase text-forest-600 mb-1">Guests *</label><input id="book-guests" type="number" min="1" max="10" value="1" required class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" /></div>
+        </div>
+        <input id="book-email" type="email" placeholder="Email Address (Optional)" class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+        <textarea id="book-notes" rows="2" placeholder="Special requests (airport pickup, early check-in, etc.)" class="w-full px-4 py-2.5 rounded-xl border border-forest-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400"></textarea>
+        <div id="booking-estimate" class="hidden p-3 rounded-xl bg-forest-50 border border-forest-200 text-xs text-forest-800 flex items-center justify-between"></div>
+        <button id="book-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm transition flex items-center justify-center gap-2"><i class="fa-regular fa-paper-plane"></i><span>Submit Live Booking Request</span></button>
+      </form>
+      <div id="booking-confirmation" class="hidden mt-4 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+        <div class="font-bold text-base mb-1"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Booking Request Saved to Cloud!</div>
+        Reference ID: <strong id="booking-ref-id" class="font-mono text-forest-950"></strong> — Our reception desk has received your request and will contact you shortly.
+      </div>
+    </section>
+  </div>
+  <div id="admin-dashboard" class="hidden min-h-screen bg-cream-100 p-4 sm:p-6">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-forest-950 text-white p-4 rounded-2xl">
+        <div><div class="font-serif font-bold text-lg">Supabase Admin Dashboard</div><div id="cloud-sync-text" class="text-xs text-gold-300">Connected</div></div>
+        <div class="flex gap-2"><button type="button" onclick="switchToPublicView()" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-white/20">Public Site</button><button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-600 text-xs hover:bg-red-700">Logout</button></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-cream-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-serif font-bold text-lg text-forest-900">Hotel Hero Wallpaper</h3><p class="text-xs text-forest-600">Upload your own hotel wallpaper image to replace the main background on the public site.</p></div><span class="text-xs px-2.5 py-1 rounded-full bg-cream-200 text-forest-700">Stored in Supabase Storage</span></div>
+        <div class="grid sm:grid-cols-3 gap-4 items-center"><div class="sm:col-span-1 rounded-xl overflow-hidden border border-cream-200 bg-forest-900 aspect-[16/9]"><img id="admin-wallpaper-preview" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Current Wallpaper" class="w-full h-full object-cover" /></div><form id="wallpaper-form" class="sm:col-span-2 flex flex-col gap-3"><input id="wallpaper-file" type="file" accept="image/*" required class="text-sm" /><div class="flex gap-2"><button id="wallpaper-submit-btn" type="submit" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold">Upload &amp; Set Wallpaper</button></div></form></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-cream-200 space-y-4">
+        <div class="flex items-center justify-between"><h3 class="font-serif font-bold text-lg text-forest-900">Manage Rooms</h3><span class="text-xs text-forest-600">Create, edit, or delete rooms</span></div>
+        <form id="room-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 bg-cream-50 p-4 rounded-xl border border-cream-200"><input type="hidden" id="room-edit-id" value="" /><input id="room-name" type="text" required placeholder="Room Name *" class="px-3 py-2 rounded-xl border border-forest-200 text-sm" /><input id="room-price" type="number" min="0" step="0.01" required placeholder="Price per night ($) *" class="px-3 py-2 rounded-xl border border-forest-200 text-sm" /><select id="room-status" class="px-3 py-2 rounded-xl border border-forest-200 text-sm"><option value="Available">Available</option><option value="Limited">Limited</option><option value="Fully Booked">Fully Booked</option></select><input id="room-photo-url" type="url" placeholder="Photo URL (or upload file)" class="px-3 py-2 rounded-xl border border-forest-200 text-sm" /><input id="room-photo-file" type="file" accept="image/*" class="text-xs self-center" /><textarea id="room-description" rows="2" required placeholder="Room description *" class="px-3 py-2 rounded-xl border border-forest-200 text-sm sm:col-span-2 lg:col-span-3"></textarea><div class="sm:col-span-2 lg:col-span-3 flex gap-2"><button id="room-submit-btn" type="submit" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold">Add Room</button><button id="room-cancel-btn" type="button" onclick="resetRoomForm()" class="hidden px-4 py-2 rounded-xl bg-cream-200 text-forest-800 text-sm font-semibold">Cancel Edit</button></div></form>
+        <div id="admin-rooms-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-cream-200 space-y-4">
+        <div class="flex items-center justify-between"><h3 class="font-serif font-bold text-lg text-forest-900">Manage Hotel Services</h3><span class="text-xs text-forest-600">Create, edit, or delete services</span></div>
+        <form id="service-form" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-cream-50 p-4 rounded-xl border border-cream-200"><input type="hidden" id="service-edit-id" value="" /><input id="service-title" type="text" required placeholder="Service Title *" class="px-3 py-2 rounded-xl border border-forest-200 text-sm" /><input id="service-icon" type="text" value="fa-concierge-bell" placeholder="FontAwesome icon (e.g. fa-wifi)" class="px-3 py-2 rounded-xl border border-forest-200 text-sm" /><label class="flex items-center gap-2 text-sm text-forest-800 px-2"><input id="service-enabled" type="checkbox" checked class="w-4 h-4 accent-forest-800" /> Visible on site</label><textarea id="service-description" rows="2" required placeholder="Service description *" class="px-3 py-2 rounded-xl border border-forest-200 text-sm sm:col-span-2 lg:col-span-4"></textarea><div class="sm:col-span-2 lg:col-span-4 flex gap-2"><button id="service-submit-btn" type="submit" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold">Add Service</button><button id="service-cancel-btn" type="button" onclick="resetServiceForm()" class="hidden px-4 py-2 rounded-xl bg-cream-200 text-forest-800 text-sm font-semibold">Cancel Edit</button></div></form>
+        <div id="admin-services-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-cream-200 space-y-4"><h3 class="font-serif font-bold text-lg text-forest-900">Upload Gallery Photo (Supabase Storage)</h3><form id="add-photo-form" class="flex flex-wrap gap-3"><input id="new-photo-file" type="file" accept="image/*" required class="text-sm" /><input id="new-photo-caption" type="text" required placeholder="Caption" class="px-3 py-2 rounded-xl border border-forest-200 text-sm flex-1" /><button type="submit" class="px-4 py-2 rounded-xl bg-forest-800 text-white text-sm font-semibold">Upload</button></form><div id="admin-gallery-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></div>
+      <div class="bg-white p-6 rounded-2xl border border-cream-200"><h3 class="font-serif font-bold text-lg text-forest-900 mb-3">Live Booking Requests</h3><div id="admin-bookings-list" class="space-y-3"></div></div>
+    </div>
+  </div>
+  <script>
+    const SUPABASE_URL = "https://xnvertljibyrucsnhwod.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_sN-W5EOroHI0-mhcdzva9w_AM84KxMI";
+    const DEFAULT_WALLPAPER = "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    function toast(msg, type = "info") { const el = document.createElement("div"); el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm text-white ${type === "error" ? "bg-red-700" : "bg-forest-900"}`; el.textContent = msg; document.getElementById("toast-container").appendChild(el); setTimeout(() => el.remove(), 3800); }
+    function setSyncStatus(label) { const pub = document.getElementById("public-sync-label"); const adm = document.getElementById("cloud-sync-text"); if (pub) pub.textContent = label; if (adm) adm.textContent = label; }
+    const isConfigured = window.supabase && typeof window.supabase.createClient === "function" && !SUPABASE_URL.includes("YOUR_PROJECT_REF") && !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+    const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    let isAdmin = false;
+    let state = { settings: null, rooms: [], services: [], gallery: [], bookings: [] };
+    function updateBookingEstimate() {
+      const est = document.getElementById("booking-estimate"); const ci = document.getElementById("book-checkin").value; const co = document.getElementById("book-checkout").value; const roomName = document.getElementById("book-room").value; const room = state.rooms.find((r) => r.name === roomName);
+      if (!room || !ci || !co || co <= ci) { est.classList.add("hidden"); return; }
+      const nights = Math.max(1, Math.round((new Date(co) - new Date(ci)) / (1000 * 60 * 60 * 24))); const total = nights * Number(room.price || 0);
+      est.innerHTML = `<span><strong>${nights} night${nights > 1 ? "s" : ""}</strong> in ${esc(room.name)}</span><span class="font-bold text-forest-900">Est. $${total} USD</span>`; est.classList.remove("hidden");
+    }
+    function renderPublic() {
+      if (state.settings) { document.getElementById("hero-hotel-name").textContent = state.settings.name || "God's Grace Hotel"; document.getElementById("hero-tagline").textContent = state.settings.tagline || "Experience Peace and Quiet"; document.getElementById("hero-location").textContent = state.settings.address || "Kuajok, Warrap State, South Sudan"; document.getElementById("welcome-message-body").textContent = state.settings.welcome || ""; const wp = state.settings.wallpaper_url || DEFAULT_WALLPAPER; document.getElementById("hero-bg-img").src = wp; const prev = document.getElementById("admin-wallpaper-preview"); if (prev) prev.src = wp; }
+      const roomsEl = document.getElementById("public-rooms-grid");
+      roomsEl.innerHTML = state.rooms.length ? state.rooms.map((r) => `<article class="bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-sm flex flex-col"><img src="${esc(r.photo || "https://placehold.co/800x500/15322a/deb97f?text=Room")}" alt="${esc(r.name)}" class="w-full h-48 object-cover" /><div class="p-4 flex flex-col flex-1"><div class="flex justify-between font-serif font-bold text-forest-900"><span>${esc(r.name)}</span><span>$${Number(r.price)}</span></div><div class="text-[11px] font-semibold text-gold-700 mt-1">${esc(r.status || "Available")}</div><p class="text-xs text-forest-600 mt-2 flex-1">${esc(r.description)}</p><button type="button" onclick="selectRoom('${esc(r.name)}')" ${r.status === "Fully Booked" ? "disabled" : ""} class="mt-4 w-full py-2 rounded-xl text-xs font-semibold ${r.status === "Fully Booked" ? "bg-cream-200 text-forest-400 cursor-not-allowed" : "bg-forest-800 hover:bg-forest-900 text-white"}">${r.status === "Fully Booked" ? "Currently Full" : "Book This Room"}</button></div></article>`).join("") : `<div class="col-span-full text-center py-8 text-sm text-forest-600 bg-white rounded-2xl border border-cream-200">No rooms published yet. Sign in as Admin to add rooms.</div>`;
+      const sel = document.getElementById("book-room"); const prevVal = sel.value;
+      sel.innerHTML = state.rooms.length ? state.rooms.map((r) => `<option value="${esc(r.name)}">${esc(r.name)} — $${Number(r.price)}/night (${esc(r.status || "Available")})</option>`).join("") : `<option value="">No rooms available yet</option>`;
+      if (prevVal && state.rooms.some((r) => r.name === prevVal)) sel.value = prevVal; updateBookingEstimate();
+      const svcEl = document.getElementById("public-services-grid"); const activeSvcs = state.services.filter((s) => s.enabled !== false);
+      svcEl.innerHTML = activeSvcs.length ? activeSvcs.map((s) => `<div class="p-4 rounded-2xl bg-cream-50 border border-cream-200"><div class="font-serif font-bold text-forest-900"><i class="fa-solid ${esc(s.icon || "fa-concierge-bell")} text-gold-600 mr-2"></i>${esc(s.title)}</div><p class="text-xs text-forest-600 mt-1">${esc(s.description)}</p></div>`).join("") : `<div class="col-span-full text-center py-6 text-sm text-forest-600 bg-cream-50 rounded-2xl border border-cream-200">No hotel services added yet.</div>`;
+      const galEl = document.getElementById("public-gallery-grid");
+      galEl.innerHTML = state.gallery.length ? state.gallery.map((g) => `<figure class="rounded-2xl overflow-hidden bg-forest-900 border border-white/10"><img src="${esc(g.url)}" alt="${esc(g.caption)}" class="w-full h-56 object-cover" /><figcaption class="p-3 text-xs text-cream-100">${esc(g.caption)}</figcaption></figure>`).join("") : `<div class="col-span-full text-center py-8 text-sm text-cream-200/80">No gallery photos uploaded yet.</div>`;
+    }
+    window.selectRoom = (name) => { document.getElementById("book-room").value = name; updateBookingEstimate(); document.getElementById("booking").scrollIntoView({ behavior: "smooth" }); };
+    function renderAdminRooms() {
+      const el = document.getElementById("admin-rooms-list"); el.innerHTML = state.rooms.map((r) => `<div class="border border-cream-200 rounded-xl overflow-hidden bg-cream-50 flex flex-col"><img src="${esc(r.photo || "https://placehold.co/600x400")}" alt="${esc(r.name)}" class="w-full h-36 object-cover" /><div class="p-3 flex-1 flex flex-col justify-between gap-2"><div><div class="flex justify-between font-semibold text-sm text-forest-900"><span>${esc(r.name)}</span><span>$${Number(r.price)}</span></div><div class="text-[11px] text-gold-700 font-medium">${esc(r.status || "Available")}</div><p class="text-xs text-forest-600 mt-1">${esc(r.description)}</p></div><div class="flex gap-2 pt-2"><button type="button" onclick="editRoom('${esc(r.id)}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-forest-800 text-white text-xs font-semibold">Edit</button><button type="button" onclick="deleteRoom('${esc(r.id)}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">Delete</button></div></div></div>`).join("") || '<p class="text-sm text-forest-500">No rooms added yet.</p>';
+    }
+    function renderAdminServices() {
+      const el = document.getElementById("admin-services-list"); el.innerHTML = state.services.map((s) => `<div class="p-4 border border-cream-200 rounded-xl bg-cream-50 flex flex-col justify-between gap-3"><div><div class="flex items-center justify-between gap-2"><div class="font-semibold text-sm text-forest-900"><i class="fa-solid ${esc(s.icon || "fa-concierge-bell")} text-gold-600 mr-1.5"></i>${esc(s.title)}</div><span class="text-[10px] px-2 py-0.5 rounded-full ${s.enabled !== false ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-700"}">${s.enabled !== false ? "Visible" : "Hidden"}</span></div><p class="text-xs text-forest-600 mt-1">${esc(s.description)}</p></div><div class="flex gap-2"><button type="button" onclick="editService('${esc(s.id)}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-forest-800 text-white text-xs font-semibold">Edit</button><button type="button" onclick="deleteService('${esc(s.id)}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold">Delete</button></div></div>`).join("") || '<p class="text-sm text-forest-500">No services added yet.</p>';
+    }
+    function renderAdminGallery() {
+      const el = document.getElementById("admin-gallery-list"); el.innerHTML = state.gallery.map((g) => `<div class="border border-cream-200 rounded-xl overflow-hidden bg-cream-50"><img src="${esc(g.url)}" alt="${esc(g.caption)}" class="w-full h-28 object-cover" /><div class="p-2 flex items-center justify-between gap-2"><span class="text-xs truncate text-forest-800">${esc(g.caption)}</span><button type="button" onclick="deleteGalleryPhoto('${esc(g.id)}')" class="px-2 py-1 rounded bg-red-600 text-white text-[11px]">Delete</button></div></div>`).join("") || '<p class="text-sm text-forest-500">No gallery photos yet.</p>';
+    }
+    function renderAdminBookings() {
+      const el = document.getElementById("admin-bookings-list"); el.innerHTML = state.bookings.map((b) => `<div class="p-4 rounded-xl bg-cream-50 border border-cream-200 flex flex-wrap items-center justify-between gap-3"><div class="text-sm space-y-0.5"><div><strong class="font-mono">${esc(b.ref_id)}</strong> — ${esc(b.name)} (${esc(b.phone)}) ${b.email ? `• ${esc(b.email)}` : ""}</div><div class="text-xs text-forest-600">${esc(b.room)} • ${esc(b.check_in)} → ${esc(b.check_out)} • ${Number(b.guests || 1)} guest(s) • <span class="font-semibold text-forest-900">${esc(b.status)}</span></div>${b.notes ? `<div class="text-xs italic text-forest-500">"${esc(b.notes)}"</div>` : ""}</div><div class="flex gap-2"><button type="button" onclick="setBookingStatus('${esc(b.id)}','Confirmed')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs">Accept</button><button type="button" onclick="setBookingStatus('${esc(b.id)}','Rejected')" class="px-3 py-1 rounded-lg bg-amber-600 text-white text-xs">Reject</button><button type="button" onclick="deleteBooking('${esc(b.id)}')" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs">Delete</button></div></div>`).join("") || '<p class="text-sm text-forest-500">No bookings yet.</p>';
+    }
+    document.getElementById("wallpaper-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!sb) return toast("Supabase is not configured.", "error"); const file = document.getElementById("wallpaper-file").files?.[0]; if (!file) return; const btn = document.getElementById("wallpaper-submit-btn"); btn.disabled = true; btn.textContent = "Uploading...";
+      try { const ext = (file.name.split(".").pop() || "jpg").toLowerCase(); const path = `wallpaper/hero-${Date.now()}.${ext}`; const up = await sb.storage.from("hotel-photos").upload(path, file, { upsert: true }); if (up.error) throw up.error; const publicUrl = sb.storage.from("hotel-photos").getPublicUrl(path).data.publicUrl; const { error } = await sb.from("hotel_settings").upsert({ id: "hotel", wallpaper_url: publicUrl }, { onConflict: "id" }); if (error) throw error; toast("Hotel wallpaper updated live!"); e.target.reset(); await loadAll(); } catch (err) { toast(err.message || "Wallpaper upload failed.", "error"); } finally { btn.disabled = false; btn.textContent = "Upload & Set Wallpaper"; }
+    });
+    window.resetRoomForm = () => { document.getElementById("room-form").reset(); document.getElementById("room-edit-id").value = ""; document.getElementById("room-submit-btn").textContent = "Add Room"; document.getElementById("room-cancel-btn").classList.add("hidden"); };
+    window.editRoom = (id) => { const r = state.rooms.find((x) => x.id === id); if (!r) return; document.getElementById("room-edit-id").value = r.id; document.getElementById("room-name").value = r.name; document.getElementById("room-price").value = r.price; document.getElementById("room-status").value = r.status || "Available"; document.getElementById("room-photo-url").value = r.photo || ""; document.getElementById("room-description").value = r.description; document.getElementById("room-submit-btn").textContent = "Save Changes"; document.getElementById("room-cancel-btn").classList.remove("hidden"); document.getElementById("room-form").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    window.deleteRoom = async (id) => { if (!sb) return toast("Supabase is not configured.", "error"); if (!confirm("Delete this room permanently?")) return; const { error } = await sb.from("rooms").delete().eq("id", id); if (error) return toast(error.message, "error"); toast("Room deleted."); await loadAll(); };
+    document.getElementById("room-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!sb) return toast("Supabase is not configured.", "error"); const editId = document.getElementById("room-edit-id").value; const file = document.getElementById("room-photo-file").files?.[0]; let photoUrl = document.getElementById("room-photo-url").value.trim();
+      if (file) { const ext = (file.name.split(".").pop() || "jpg").toLowerCase(); const path = `rooms/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`; const up = await sb.storage.from("hotel-photos").upload(path, file, { upsert: false }); if (up.error) return toast(up.error.message, "error"); photoUrl = sb.storage.from("hotel-photos").getPublicUrl(path).data.publicUrl; }
+      const payload = { name: document.getElementById("room-name").value.trim(), price: Number(document.getElementById("room-price").value), status: document.getElementById("room-status").value, photo: photoUrl, description: document.getElementById("room-description").value.trim() };
+      const res = editId ? await sb.from("rooms").update(payload).eq("id", editId) : await sb.from("rooms").insert({ id: "room-" + Date.now(), created_at: Date.now(), ...payload }); if (res.error) return toast(res.error.message, "error"); toast(editId ? "Room updated!" : "Room added!"); resetRoomForm(); await loadAll();
+    });
+    window.resetServiceForm = () => { document.getElementById("service-form").reset(); document.getElementById("service-edit-id").value = ""; document.getElementById("service-icon").value = "fa-concierge-bell"; document.getElementById("service-enabled").checked = true; document.getElementById("service-submit-btn").textContent = "Add Service"; document.getElementById("service-cancel-btn").classList.add("hidden"); };
+    window.editService = (id) => { const s = state.services.find((x) => x.id === id); if (!s) return; document.getElementById("service-edit-id").value = s.id; document.getElementById("service-title").value = s.title; document.getElementById("service-icon").value = s.icon || "fa-concierge-bell"; document.getElementById("service-enabled").checked = s.enabled !== false; document.getElementById("service-description").value = s.description; document.getElementById("service-submit-btn").textContent = "Save Changes"; document.getElementById("service-cancel-btn").classList.remove("hidden"); document.getElementById("service-form").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    window.deleteService = async (id) => { if (!sb) return toast("Supabase is not configured.", "error"); if (!confirm("Delete this service permanently?")) return; const { error } = await sb.from("services").delete().eq("id", id); if (error) return toast(error.message, "error"); toast("Service deleted."); await loadAll(); };
+    document.getElementById("service-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!sb) return toast("Supabase is not configured.", "error"); const editId = document.getElementById("service-edit-id").value; const payload = { title: document.getElementById("service-title").value.trim(), icon: document.getElementById("service-icon").value.trim() || "fa-concierge-bell", enabled: document.getElementById("service-enabled").checked, description: document.getElementById("service-description").value.trim() };
+      const res = editId ? await sb.from("services").update(payload).eq("id", editId) : await sb.from("services").insert({ id: "svc-" + Date.now(), created_at: Date.now(), ...payload }); if (res.error) return toast(res.error.message, "error"); toast(editId ? "Service updated!" : "Service added!"); resetServiceForm(); await loadAll();
+    });
+    window.deleteGalleryPhoto = async (id) => { if (!sb) return toast("Supabase is not configured.", "error"); if (!confirm("Delete this photo?")) return; const { error } = await sb.from("gallery").delete().eq("id", id); if (error) return toast(error.message, "error"); toast("Photo deleted."); await loadAll(); };
+    window.setBookingStatus = async (id, status) => { if (!sb) return toast("Supabase is not configured.", "error"); const { error } = await sb.from("bookings").update({ status }).eq("id", id); if (error) return toast(error.message, "error"); toast(`Booking ${status}`, "info"); await loadAll(); };
+    window.deleteBooking = async (id) => { if (!sb) return toast("Supabase is not configured.", "error"); if (!confirm("Delete this booking?")) return; const { error } = await sb.from("bookings").delete().eq("id", id); if (error) return toast(error.message, "error"); toast("Booking deleted."); await loadAll(); };
+    async function loadAll() {
+      if (!sb) { setSyncStatus("Supabase Not Configured"); renderPublic(); return; } setSyncStatus("Syncing Supabase...");
+      const [sRes, rRes, svRes, gRes] = await Promise.all([sb.from("hotel_settings").select("*").eq("id", "hotel").maybeSingle(), sb.from("rooms").select("*").order("created_at", { ascending: true }), sb.from("services").select("*").order("created_at", { ascending: true }), sb.from("gallery").select("*").order("created_at", { ascending: false)]);
+      if (sRes.data) state.settings = sRes.data; if (rRes.data) state.rooms = rRes.data; if (svRes.data) state.services = svRes.data; if (gRes.data) { state.gallery = gRes.data; setSyncStatus("Supabase Live Synced"); } else if (gRes.error) { setSyncStatus("Supabase Sync Error"); toast(gRes.error.message, "error"); } renderPublic();
+      if (isAdmin) { renderAdminRooms(); renderAdminServices(); renderAdminGallery(); const bRes = await sb.from("bookings").select("*").order("created_at", { ascending: false }); if (bRes.data) { state.bookings = bRes.data; renderAdminBookings(); } }
+    }
+    document.getElementById("booking-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!sb) return toast("Supabase is not configured.", "error"); const checkIn = document.getElementById("book-checkin").value; const checkOut = document.getElementById("book-checkout").value; if (checkOut <= checkIn) return toast("Check-out must be after check-in.", "error"); const btn = document.getElementById("book-submit-btn"); btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Submitting to Cloud...</span>`; const refId = "GGH-" + Math.floor(1000 + Math.random() * 9000);
+      const { error } = await sb.from("bookings").insert({ ref_id: refId, name: document.getElementById("book-name").value.trim(), phone: document.getElementById("book-phone").value.trim(), email: document.getElementById("book-email").value.trim(), check_in: checkIn, check_out: checkOut, room: document.getElementById("book-room").value, guests: Number(document.getElementById("book-guests").value) || 1, notes: document.getElementById("book-notes").value.trim(), status: "Pending", created_at: Date.now() });
+      btn.disabled = false; btn.innerHTML = `<i class="fa-regular fa-paper-plane"></i><span>Submit Live Booking Request</span>`; if (error) return toast(error.message, "error"); document.getElementById("booking-ref-id").textContent = refId; document.getElementById("booking-confirmation").classList.remove("hidden"); e.target.reset(); updateBookingEstimate(); toast(`Booking ${refId} sent to Supabase!`);
+    });
+    document.getElementById("add-photo-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!sb) return toast("Supabase is not configured.", "error"); const file = document.getElementById("new-photo-file").files?.[0]; const caption = document.getElementById("new-photo-caption").value.trim(); if (!file) return; const ext = (file.name.split(".").pop() || "jpg").toLowerCase(); const path = `gallery/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`; const up = await sb.storage.from("hotel-photos").upload(path, file, { upsert: false }); if (up.error) return toast(up.error.message, "error"); const { data: pub } = sb.storage.from("hotel-photos").getPublicUrl(path); const { error } = await sb.from("gallery").insert({ id: "gal-" + Date.now(), url: pub.publicUrl, caption, created_at: Date.now() }); if (error) return toast(error.message, "error"); e.target.reset(); toast("Photo uploaded to Supabase!"); await loadAll();
+    });
+    window.openAdminLoginModal = () => { const m = document.getElementById("admin-login-modal"); m.classList.remove("hidden"); m.classList.add("flex"); };
+    window.closeAdminLoginModal = () => { const m = document.getElementById("admin-login-modal"); m.classList.add("hidden"); m.classList.remove("flex"); };
+    window.switchToPublicView = () => { document.getElementById("admin-dashboard").classList.add("hidden"); document.getElementById("public-site").classList.remove("hidden"); };
+    window.logoutAdmin = async () => { if (sb) await sb.auth.signOut(); isAdmin = false; switchToPublicView(); };
+    document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); const errBox = document.getElementById("login-error"); errBox.classList.add("hidden"); if (!sb) { errBox.textContent = "Supabase is not configured."; errBox.classList.remove("hidden"); return; }
+      const { error } = await sb.auth.signInWithPassword({ email: document.getElementById("admin-email").value.trim(), password: document.getElementById("admin-password").value }); if (error) { errBox.textContent = error.message; errBox.classList.remove("hidden"); return; } isAdmin = true; closeAdminLoginModal(); document.getElementById("public-site").classList.add("hidden"); document.getElementById("admin-dashboard").classList.remove("hidden"); await loadAll();
+    });
+    ["book-checkin", "book-checkout", "book-room"].forEach((id) => { document.getElementById(id).addEventListener("change", updateBookingEstimate); });
+    const today = new Date(); const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1); document.getElementById("book-checkin").value = today.toISOString().split("T")[0]; document.getElementById("book-checkout").value = tomorrow.toISOString().split("T")[0];
+    if (sb) { sb.auth.onAuthStateChange((_ev, session) => { isAdmin = Boolean(session?.user && !session.user.is_anonymous); }); sb.channel("hotel-live").on("postgres_changes", { event: "*", schema: "public" }, () => loadAll()).subscribe(); }
+    loadAll();
+  </script>
+</body>
+</html>
