@@ -207,7 +207,7 @@
     window.deleteBooking = async (id) => { if (!sb) return toast("Supabase is not configured.", "error"); if (!confirm("Delete this booking?")) return; const { error } = await sb.from("bookings").delete().eq("id", id); if (error) return toast(error.message, "error"); toast("Booking deleted."); await loadAll(); };
     async function loadAll() {
       if (!sb) { setSyncStatus("Supabase Not Configured"); renderPublic(); return; } setSyncStatus("Syncing Supabase...");
-      const [sRes, rRes, svRes, gRes] = await Promise.all([sb.from("hotel_settings").select("*").eq("id", "hotel").maybeSingle(), sb.from("rooms").select("*").order("created_at", { ascending: true }), sb.from("services").select("*").order("created_at", { ascending: true }), sb.from("gallery").select("*").order("created_at", { ascending: false)]);
+      const [sRes, rRes, svRes, gRes] = await Promise.all([sb.from("hotel_settings").select("*").eq("id", "hotel").maybeSingle(), sb.from("rooms").select("*").order("created_at", { ascending: true }), sb.from("services").select("*").order("created_at", { ascending: true }), sb.from("gallery").select("*").order("created_at", { ascending: false })]);
       if (sRes.data) state.settings = sRes.data; if (rRes.data) state.rooms = rRes.data; if (svRes.data) state.services = svRes.data; if (gRes.data) { state.gallery = gRes.data; setSyncStatus("Supabase Live Synced"); } else if (gRes.error) { setSyncStatus("Supabase Sync Error"); toast(gRes.error.message, "error"); } renderPublic();
       if (isAdmin) { renderAdminRooms(); renderAdminServices(); renderAdminGallery(); const bRes = await sb.from("bookings").select("*").order("created_at", { ascending: false }); if (bRes.data) { state.bookings = bRes.data; renderAdminBookings(); } }
     }
